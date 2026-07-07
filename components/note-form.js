@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { colors, radius, spacing, typography } from '../constants/theme';
-import { htmlToPlainText, plainTextToHtml } from '../lib/utils/html';
+import { getEditableHtmlContent, normalizeHtmlContent } from '../lib/utils/note-content';
 import { Button } from './button';
 import { TextField } from './text-field';
 
@@ -56,7 +56,7 @@ export function NoteForm({
   useEffect(() => {
     if (!initialNote) return;
     setTitle(initialNote.title || '');
-    setContent(htmlToPlainText(initialNote.content || ''));
+    setContent(getEditableHtmlContent(initialNote));
     setStatus(initialNote.status || 'draft');
     setCategory(initialNote.category ?? null);
     setSelectedTags(initialNote.tags || []);
@@ -75,7 +75,7 @@ export function NoteForm({
   function submit() {
     onSubmit({
       title: title.trim() || 'Untitled',
-      content: plainTextToHtml(content),
+      content: normalizeHtmlContent(content),
       status,
       is_pinned: isPinned,
       is_archived: isArchived,
@@ -88,10 +88,10 @@ export function NoteForm({
     <View style={styles.form}>
       <TextField label="Title" value={title} onChangeText={setTitle} placeholder="New note" />
       <TextField
-        label="Content"
+        label="Content HTML"
         value={content}
         onChangeText={setContent}
-        placeholder="Start writing..."
+        placeholder="<p>Start writing...</p>"
         multiline
       />
 
