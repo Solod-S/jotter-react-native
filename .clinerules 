@@ -1,0 +1,13 @@
+Never read, search, modify or reference:
+
+.env
+.env.*
+**/.env
+**/.env.*
+
+Allowed:
+
+!.env.example
+!.env.local.example
+!.env.production.example
+!.env.development.example

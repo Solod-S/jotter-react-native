@@ -8,13 +8,14 @@ import { NoteForm } from '../../../components/note-form';
 import { colors, spacing, typography } from '../../../constants/theme';
 import { useCategories } from '../../../hooks/use-categories';
 import { useCreateNote } from '../../../hooks/use-notes';
-import { useTags } from '../../../hooks/use-tags';
+import { useCreateOrSelectTag, useTags } from '../../../hooks/use-tags';
 
 export default function NewNoteScreen() {
   const router = useRouter();
   const categories = useCategories();
   const tags = useTags();
   const createNote = useCreateNote();
+  const createOrSelectTag = useCreateOrSelectTag(tags);
   const [error, setError] = useState('');
 
   async function save(payload) {
@@ -53,11 +54,12 @@ export default function NewNoteScreen() {
       <NoteForm
         categories={categories.data || []}
         tags={tags.data || []}
-        submitTitle="Save"
+        submitTitle="Save changes"
         saving={createNote.isPending}
         error={error}
         onSubmit={save}
         onCancel={() => router.back()}
+        onCreateTag={createOrSelectTag.mutateAsync}
       />
     </ScrollView>
   );

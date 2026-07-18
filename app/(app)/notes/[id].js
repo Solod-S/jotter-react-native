@@ -9,7 +9,7 @@ import { NoteForm } from '../../../components/note-form';
 import { colors, spacing, typography } from '../../../constants/theme';
 import { useCategories } from '../../../hooks/use-categories';
 import { useDeleteNote, useNote, useUpdateNote } from '../../../hooks/use-notes';
-import { useTags } from '../../../hooks/use-tags';
+import { useCreateOrSelectTag, useTags } from '../../../hooks/use-tags';
 import { useQueryClient } from '../../../lib/query/client';
 
 export default function NoteDetailScreen() {
@@ -24,6 +24,7 @@ export default function NoteDetailScreen() {
   const note = useNote(id, initialNote);
   const categories = useCategories();
   const tags = useTags();
+  const createOrSelectTag = useCreateOrSelectTag(tags);
   const updateNote = useUpdateNote(id);
   const deleteNote = useDeleteNote();
   const [error, setError] = useState('');
@@ -82,13 +83,14 @@ export default function NoteDetailScreen() {
         initialNote={note.data}
         categories={categories.data || []}
         tags={tags.data || []}
-        submitTitle="Save"
+        submitTitle="Save changes"
         saving={updateNote.isPending}
         savedMessage={savedMessage}
         error={error}
         onSubmit={save}
         onCancel={() => router.back()}
         onDelete={() => setConfirmingDelete(true)}
+        onCreateTag={createOrSelectTag.mutateAsync}
       />
       <ConfirmDelete
         visible={confirmingDelete}
